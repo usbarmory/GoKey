@@ -71,7 +71,8 @@ func (c *Counter) Init(presence chan bool) (err error) {
 
 		c.uid = []byte(info)
 		c.kind = cntATECC
-	case usbarmory.GAMMA, usbarmory.LAN: // NXP SE050 present but not supported
+	case usbarmory.GAMMA, usbarmory.DELTA, usbarmory.LAN:
+		// NXP SE050 present but not supported
 		if err = usbarmory.MMC.Detect(); err != nil {
 			return
 		}
