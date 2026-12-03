@@ -74,7 +74,7 @@ func DeviceKey(diversifier string) (deviceKey *ecdsa.PrivateKey, err error) {
 		return
 	}
 
-	return keygen.ECDSA(elliptic.P256(), key)
+	return keygen.ECDSA(elliptic.P384(), key)
 }
 
 // Encrypt performs symmetric AES encryption using AES-256-CTR. The

@@ -444,7 +444,7 @@ func (c *Console) Start() (err error) {
 	} else if c.Card.SNVS || c.Token.SNVS {
 		key, err = snvs.DeviceKey(snvs.DiversifierDev)
 	} else {
-		key, err = ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+		key, err = ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
 	}
 
 	if err != nil {

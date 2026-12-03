@@ -36,7 +36,7 @@ type Plugin struct {
 }
 
 func (p *Plugin) generate() (res string, err error) {
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 
 	if err != nil {
 		return
@@ -90,6 +90,10 @@ func (p *Plugin) Init() (err error) {
 
 		if err != nil {
 			return nil, err
+		}
+
+		if id, err := age.ParseHybridIdentity(string(s)); err == nil {
+			return id, nil
 		}
 
 		return age.ParseX25519Identity(string(s))
