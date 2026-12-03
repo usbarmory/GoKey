@@ -126,7 +126,7 @@ An age key pair can be generated through the _Management_ interface with the
 ```sh
 ssh 10.0.0.10 age-plugin gen
 
-# public key: age1u7q3elfae7wawlneek660ayqd8270u6c35mdt246rmq79z8k5p2qqwxry6
+# public key: age1pq13elfae7wawlneek660ayqd8270u6c35mdt246rmq79z8k5p2qqwxry6
 AGE-PLUGIN-GOKEY-1EPZFX6TNDUCF55FQLU83VW820GZGKMU2QSZ577SCH8CLKXGHXS7JZLPRY8...
 ```
 
@@ -201,7 +201,7 @@ The agent public key can be retrieved with the `ssh-agent` command:
 
 ```
 ssh 10.0.0.10 ssh-agent
-ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABB......
+ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABB......
 ```
 
 Additional keys can be added and used with the agent (e.g. `ssh-add`) but
