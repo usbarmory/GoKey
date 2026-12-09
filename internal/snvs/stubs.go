@@ -11,7 +11,6 @@ package snvs
 
 import (
 	"crypto/aes"
-	"crypto/ecdsa"
 	"errors"
 )
 
@@ -19,7 +18,7 @@ func Available() bool {
 	return false
 }
 
-func DeviceKey(diversifier string) (deviceKey *ecdsa.PrivateKey, err error) {
+func DeviceKey(diversifier string) (_ any, err error) {
 	return nil, errors.New("not implemented")
 }
 

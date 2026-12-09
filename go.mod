@@ -1,24 +1,22 @@
 module github.com/usbarmory/GoKey
 
-go 1.27.4
+go 1.27.5
 
 tool github.com/usbarmory/tamago/cmd/tamago
 
 require (
 	filippo.io/age v1.4.0
-	filippo.io/keygen v1.0.0
 	github.com/ProtonMail/go-crypto v1.5.2
 	github.com/google/go-p11-kit v0.4.0
 	github.com/gsora/fidati v0.0.0-20230806170658-ab651720d7c3
 	github.com/hsanjuan/go-nfctype4 v0.0.2
 	github.com/usbarmory/armoryctl v0.0.0-20261117140804-137da5138e6c
 	github.com/usbarmory/imx-usbnet v0.0.0-20260416165017-2d35fe73e4e2
-	github.com/usbarmory/tamago v1.27.5-0.20261202192424-7fa60e14a4b8
-	golang.org/x/crypto v0.59.0
+	github.com/usbarmory/tamago v1.27.5
+	golang.org/x/crypto v0.59.1-0.20261204172400-d9f41beb107f
 )
 
 require (
-	filippo.io/bigmod v0.1.1-0.20260103110540-f8a47775ebe5 // indirect
 	filippo.io/hpke v0.4.0 // indirect
 	github.com/albenik/go-serial/v2 v2.6.1 // indirect
 	github.com/cloudflare/circl v1.6.3 // indirect

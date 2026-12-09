@@ -11,13 +11,11 @@ package snvs
 
 import (
 	"crypto/aes"
-	"crypto/ecdsa"
-	"crypto/elliptic"
 	"crypto/hkdf"
 	"crypto/sha256"
 	"errors"
 
-	"filippo.io/keygen"
+	"golang.org/x/crypto/ssh"
 
 	"github.com/usbarmory/tamago/soc/nxp/imx6ul"
 	"github.com/usbarmory/tamago/soc/nxp/snvs"
@@ -60,7 +58,7 @@ func Available() bool {
 
 // DeviceKey derives a device key, uniquely and deterministically generated for
 // this SoC for attestation purposes.
-func DeviceKey(diversifier string) (deviceKey *ecdsa.PrivateKey, err error) {
+func DeviceKey(diversifier string) (deviceKey *ssh.CompositePrivateKey, err error) {
 	iv := make([]byte, aes.BlockSize)
 	key, err := imx6ul.DCP.DeriveKey([]byte(diversifier), iv, -1)
 
@@ -68,13 +66,14 @@ func DeviceKey(diversifier string) (deviceKey *ecdsa.PrivateKey, err error) {
 		return
 	}
 
+	algo := ssh.KeyAlgoMLDSA44Ed25519
 	salt := imx6ul.UniqueID()
 
-	if key, err = hkdf.Key(sha256.New, key, salt[:], "", sha256.BlockSize); err != nil {
+	if key, err = hkdf.Key(sha256.New, key, salt[:], ssh.KeyAlgoMLDSA44Ed25519, sha256.BlockSize); err != nil {
 		return
 	}
 
-	return keygen.ECDSA(elliptic.P384(), key)
+	return ssh.NewCompositePrivateKey(ssh.KeyAlgoMLDSA44Ed25519, key)
 }
 
 // Encrypt performs symmetric AES encryption using AES-256-CTR. The

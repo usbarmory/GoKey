@@ -11,8 +11,6 @@ package usb
 
 import (
 	"bytes"
-	"crypto/ecdsa"
-	"crypto/elliptic"
 	"crypto/rand"
 	"encoding/binary"
 	"errors"
@@ -444,7 +442,7 @@ func (c *Console) Start() (err error) {
 	} else if c.Card.SNVS || c.Token.SNVS {
 		key, err = snvs.DeviceKey(snvs.DiversifierDev)
 	} else {
-		key, err = ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+		key, err = ssh.GenerateCompositeKey(ssh.KeyAlgoMLDSA44Ed25519)
 	}
 
 	if err != nil {
