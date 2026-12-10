@@ -169,8 +169,8 @@ SSH authentication agent
 ------------------------
 
 When the SSH interface is enabled (see _Management_) on secure booted units, a
-GoKey protected SSH key, uniquely derived by the device SoC, can be exposed
-through the [Secure Shell (SSH) Agent
+GoKey protected SSH key, uniquely derived by the device SoC with
+mldsa44-ed25519 type, can be exposed through the [Secure Shell (SSH) Agent
 Protocol](https://www.rfc-editor.org/info/rfc9987/).
 
 A direct SSH TCP forward of port 22 to a Unix socket exposes GoKey SSH agent:
@@ -201,7 +201,7 @@ The agent public key can be retrieved with the `ssh-agent` command:
 
 ```
 ssh 10.0.0.10 ssh-agent
-ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABB......
+ssh-mldsa44-ed25519 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABB......
 ```
 
 Additional keys can be added and used with the agent (e.g. `ssh-add`) but
